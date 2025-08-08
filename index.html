@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎨 Kids Art Studio - Draw & Learn!</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🎨 Kids Art Studio</h1>
+            <p>Find a picture and draw it!</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Easy Drawing Templates -->
+                <div class="templates-section">
+                    <h3>📝 Easy Drawing Templates</h3>
+                    <div class="template-tabs">
+                        <button class="template-tab active" data-category="animals">🐾 Animals</button>
+                        <button class="template-tab" data-category="shapes">🔷 Shapes</button>
+                        <button class="template-tab" data-category="nature">🌿 Nature</button>
+                        <button class="template-tab" data-category="objects">🎈 Objects</button>
+                        <button class="template-tab" data-category="fantasy">✨ Fantasy</button>
+                        <button class="template-tab" data-category="creative">🎨 Creative</button>
+                        <button class="template-tab" data-category="flags">🏳️ Flags</button>
+                    </div>
+                    <div id="templateGrid" class="template-grid"></div>
+                    
+                    <!-- Flags Learning Info -->
+                    <div id="flagsInfo" class="flags-info hidden">
+                        <!-- Continent Tabs -->
+                        <div class="continent-tabs">
+                            <button class="continent-tab active" data-continent="easy">🟢 Easy</button>
+                            <button class="continent-tab" data-continent="europe">🇪🇺 Europe</button>
+                            <button class="continent-tab" data-continent="asia">🇦🇸 Asia</button>
+                            <button class="continent-tab" data-continent="africa">🌍 Africa</button>
+                            <button class="continent-tab" data-continent="americas">🌎 Americas</button>
+                            <button class="continent-tab" data-continent="oceania">🌏 Oceania</button>
+                        </div>
+                        
+                        <div id="continentInfo" class="continent-info">
+                            <div class="continent-description">
+                                <p>Start with these simple flags to learn basic shapes and colors!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Drawing Area -->
+            <div class="drawing-area">
+                <div class="reference-section">
+                    <h3>📸 Reference Picture</h3>
+                    <div id="referenceContainer" class="reference-container">
+                        <p>Select a template above to start drawing!</p>
+                    </div>
+                </div>
+
+                <div class="canvas-section">
+                    <h3>🖌️ Your Drawing</h3>
+                    
+                    <!-- Tools -->
+                    <div class="tools">
+                        <div class="tool-group">
+                            <label>Brush Size:</label>
+                            <input type="range" id="brushSize" min="2" max="50" value="5">
+                            <span id="brushSizeDisplay">5px</span>
+                        </div>
+                        
+                        <div class="tool-group">
+                            <label>Colors:</label>
+                            <div class="color-palette">
+                                <div class="color-option active" data-color="#000000" style="background-color: #000000;"></div>
+                                <div class="color-option" data-color="#FF0000" style="background-color: #FF0000;"></div>
+                                <div class="color-option" data-color="#00FF00" style="background-color: #00FF00;"></div>
+                                <div class="color-option" data-color="#0000FF" style="background-color: #0000FF;"></div>
+                                <div class="color-option" data-color="#FFFF00" style="background-color: #FFFF00;"></div>
+                                <div class="color-option" data-color="#FF00FF" style="background-color: #FF00FF;"></div>
+                                <div class="color-option" data-color="#00FFFF" style="background-color: #00FFFF;"></div>
+                                <div class="color-option" data-color="#FFA500" style="background-color: #FFA500;"></div>
+                                <div class="color-option" data-color="#800080" style="background-color: #800080;"></div>
+                                <div class="color-option" data-color="#FFC0CB" style="background-color: #FFC0CB;"></div>
+                                <div class="color-option" data-color="#A52A2A" style="background-color: #A52A2A;"></div>
+                                <div class="color-option" data-color="#808080" style="background-color: #808080;"></div>
+                            </div>
+                        </div>
+
+                        <div class="tool-group">
+                            <label>Brush Type:</label>
+                            <select id="brushType" class="brush-select">
+                                <option value="normal">✏️ Normal</option>
+                                <option value="rainbow">🌈 Rainbow</option>
+                                <option value="sparkle">✨ Sparkle</option>
+                                <option value="pattern">🔵 Pattern</option>
+                            </select>
+                        </div>
+
+                        <div class="tool-group">
+                            <button id="stampBtn" class="tool-btn">🌟 Stamps</button>
+                            <button id="undoBtn" class="tool-btn">↶ Undo</button>
+                            <button id="clearBtn" class="tool-btn">🗑️ Clear</button>
+                            <button id="saveBtn" class="tool-btn">💾 Save</button>
+                        </div>
+                    </div>
+
+                    <!-- Canvas -->
+                    <canvas id="drawingCanvas" width="600" height="400"></canvas>
+                    
+                    <!-- Stamp Palette (hidden by default) -->
+                    <div id="stampPalette" class="stamp-palette hidden">
+                        <h4>Choose a Stamp! 🌟</h4>
+                        <div class="stamp-grid">
+                            <div class="stamp-item" data-stamp="⭐">⭐</div>
+                            <div class="stamp-item" data-stamp="❤️">❤️</div>
+                            <div class="stamp-item" data-stamp="🌸">🌸</div>
+                            <div class="stamp-item" data-stamp="🦋">🦋</div>
+                            <div class="stamp-item" data-stamp="🌈">🌈</div>
+                            <div class="stamp-item" data-stamp="☀️">☀️</div>
+                            <div class="stamp-item" data-stamp="🌙">🌙</div>
+                            <div class="stamp-item" data-stamp="🎈">🎈</div>
+                            <div class="stamp-item" data-stamp="🎵">🎵</div>
+                            <div class="stamp-item" data-stamp="✨">✨</div>
+                            <div class="stamp-item" data-stamp="🔥">🔥</div>
+                            <div class="stamp-item" data-stamp="💎">💎</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gallery Section -->
+        <div class="gallery-section">
+            <h3>🖼️ Your Art Gallery</h3>
+            <div id="gallery" class="gallery"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
